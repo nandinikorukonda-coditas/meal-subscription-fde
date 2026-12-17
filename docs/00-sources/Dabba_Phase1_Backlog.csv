@@ -1,0 +1,89 @@
+ID,Task List,Task,Description,Priority,Estimate (hrs),Depends On
+D-01,0. Discovery & Decisions,Follow-up client call,"Confirm launch date, budget, and launch scale (15 vs 50 cooks). Get a single decision-maker and a weekly decision slot.",High,3,
+D-02,0. Discovery & Decisions,Shadow a cook and a rider,"Spend a day with a cook (morning prep) and a rider route, including the no-network basement. Note failure points.",High,8,
+D-03,0. Discovery & Decisions,Interview ops and finance + collect pilot data,"Talk to Rahul and Shatakshi. Collect WhatsApp group exports, finance spreadsheets, cook list, box inventory, pilot complaints.",High,6,
+D-04,0. Discovery & Decisions,Business rules: skip/pause cutoff,"Decide cutoff time for skip/pause/redirect and the sick-day exception. Write as a proposal with a default.",High,4,D-01
+D-05,0. Discovery & Decisions,Business rules: fault and compensation,"Define how late/wrong/missing meals are compensated and how fault is split between kitchen and rider.",High,4,D-03
+D-06,0. Discovery & Decisions,"Business rules: commission, trial, referral","Set commission %, one free trial per person (what identifies a person), and referral reward.",Medium,3,D-01
+D-07,0. Discovery & Decisions,Business rules: steel box policy,"Decide deposit vs tracking only, return flow, and loss handling.",Medium,2,D-02
+D-08,0. Discovery & Decisions,As-is process map,"One-page map of a meal from subscription to payout today, with failure points marked.",High,4,D-02;D-03
+D-09,0. Discovery & Decisions,Phase 1 scope sign-off,"Client signs off on the Phase 1 scope and business rules document.",High,2,D-04;D-05;D-06;D-07;D-08
+D-10,0. Discovery & Decisions,Tech stack and hosting decision,"Choose backend, database, mobile approach, cloud, and third-party providers. Record reasons.",High,4,D-01
+F-01,1. Platform Foundation,Repo and project structure,"Create git repo, branching rules, folders per app and backend, CLAUDE.md, docs folder. Commit messages reference ProofHub task IDs.",High,4,D-10
+F-02,1. Platform Foundation,Environments and secrets,"Set up dev, staging and prod environments with secrets management.",High,6,D-10
+F-03,1. Platform Foundation,CI/CD pipeline,"Automated build, test and deploy to staging on merge.",High,8,F-01;F-02
+F-04,1. Platform Foundation,Domain model and database schema,"Model users, cooks, menus, capacity, subscriptions, daily orders, deliveries, boxes, ledger entries. Review with client.",High,12,D-09
+F-05,1. Platform Foundation,API skeleton and auth middleware,"Base API, validation, error handling, versioning, role checks.",High,10,F-04
+F-06,1. Platform Foundation,Business rules configuration service,"Store cutoffs, commission, trial and referral settings as config changeable without a release.",High,8,F-04
+F-07,1. Platform Foundation,Audit logging,"Log who changed orders, money and rules.",Medium,4,F-05
+F-08,1. Platform Foundation,Monitoring and error tracking,"Error tracking, uptime checks, and basic dashboards.",Medium,5,F-02
+I-01,2. Identity & Profiles,Phone OTP login,"Login for customers, cooks, riders and ops via phone OTP.",High,8,F-05
+I-02,2. Identity & Profiles,Role-based access control,"Separate permissions for customer, cook, rider, ops, finance.",High,5,I-01
+I-03,2. Identity & Profiles,"Customer profile, addresses, diet preferences","Allergies, Jain, no onion/garlic, multiple delivery addresses.",High,8,I-01
+I-04,2. Identity & Profiles,Cook onboarding and kitchen profile,"Kitchen details, food type, allergens, bank/UPI, documents, approval status.",High,10,I-01
+I-05,2. Identity & Profiles,Rider onboarding,"Rider profile and activation by ops.",Medium,5,I-01
+I-06,2. Identity & Profiles,Multi-language framework,"English and Hindi to start; structure ready for more languages.",Medium,6,F-05
+C-01,3. Cook: Menu & Capacity,Cook web app (PWA) shell,"Simple mobile-first web app with large buttons and low-data use.",High,6,I-04
+C-02,3. Cook: Menu & Capacity,Weekly menu management,"Add dishes with photo, description, allergen and diet tags. Copy last week.",High,12,C-01
+C-03,3. Cook: Menu & Capacity,Cook-set pricing,"Cook sets prices. Changes apply to future periods only.",High,5,C-02
+C-04,3. Cook: Menu & Capacity,Daily capacity setting,"Max meals per day plus per-day override.",High,8,C-01
+C-05,3. Cook: Menu & Capacity,Tomorrow's orders and prep summary,"Meal count, special notes (allergy/Jain), pickup time.",High,8,O-01
+C-06,3. Cook: Menu & Capacity,Mark ready for pickup,"One-tap status update visible to rider and ops.",Medium,3,C-05
+C-07,3. Cook: Menu & Capacity,Mark unavailable / planned leave,"Report cannot-cook-today with reason, plus advance leave. Triggers reassignment.",High,6,O-04
+C-08,3. Cook: Menu & Capacity,Earnings and weekly payout view,"Meals delivered, commission, deductions with reasons, payout date.",Medium,6,P-07
+S-01,4. Customer: Subscriptions,Customer app shell,"Mobile app skeleton, navigation, login.",High,8,I-01
+S-02,4. Customer: Subscriptions,Discover cooks nearby,"Location search with diet filters and ratings.",High,12,C-02
+S-03,4. Customer: Subscriptions,"Cook detail, menu and price view","Weekly menu, allergens, price, capacity availability.",High,6,S-02
+S-04,4. Customer: Subscriptions,Subscription plans and checkout,"Monthly plan, advance payment, confirmation.",High,12,P-03;S-03
+S-05,4. Customer: Subscriptions,Shared subscription,"Flatmates or family share one subscription with members.",Medium,8,S-04
+S-06,4. Customer: Subscriptions,Skip a day with cutoff,"Skip before cutoff, refund per rules.",High,8,O-02
+S-07,4. Customer: Subscriptions,Pause and resume,"Pause for holidays and resume.",High,6,S-06
+S-08,4. Customer: Subscriptions,Redirect meal to another address,"Send today's meal to another office before cutoff.",Medium,6,S-06
+S-09,4. Customer: Subscriptions,Free trial with one-per-person check,"Block repeat trials (phone, device, address checks per D-06).",High,8,D-06;S-04
+S-10,4. Customer: Subscriptions,Today's meal status,"Status from cooking to on the way to delivered.",High,8,R-04
+S-11,4. Customer: Subscriptions,Rating and issue reporting,"Rate meals and report late/wrong/missing with photo.",High,8,S-10
+S-12,4. Customer: Subscriptions,"Wallet, refunds and invoices","Show balance, refunds and monthly invoice.",Medium,6,P-04
+O-01,5. Order Engine,Daily order generation job,"Create next day's orders from active subscriptions, skips and pauses.",High,10,F-04;S-04
+O-02,5. Order Engine,Cutoff enforcement,"Apply configured cutoffs to skip, pause and redirect.",High,6,F-06;O-01
+O-03,5. Order Engine,Capacity-aware assignment,"Never assign more meals than the cook's capacity.",High,8,C-04;O-01
+O-04,5. Order Engine,Cook-cancel auto-reassignment,"When a cook cancels, find other cooks with capacity and matching diet, reassign, and notify.",High,16,O-03
+O-05,5. Order Engine,Order state machine,"Defined states from scheduled to delivered, skipped, failed, with valid transitions only.",High,6,O-01
+O-06,5. Order Engine,Reassignment accept/decline and ops fallback,"Cook accepts or declines in a time limit. If none, alert ops.",Medium,6,O-04
+O-07,5. Order Engine,Order engine edge-case tests,"Test cutoffs, capacity, reassignment, shared subs and time zones.",High,12,O-04
+R-01,6. Rider & Delivery,Rider app shell (offline-first),"Mobile app that works without network by design.",High,10,I-05
+R-02,6. Rider & Delivery,Multi-pickup route generation,"Group pickups from several kitchens and drops before lunch.",High,12,O-03
+R-03,6. Rider & Delivery,Offline storage and sync,"Store actions locally, sync later, handle conflicts, show clear synced/pending status.",High,16,R-01
+R-04,6. Rider & Delivery,Pickup and delivery marking with proof,"Mark pickup and delivery with timestamp and optional photo.",High,8,R-03
+R-05,6. Rider & Delivery,Drop instructions and reception handoff,"Notes for offices where riders cannot go past reception.",Medium,3,R-02
+R-06,6. Rider & Delivery,Steel box tracking,"Record boxes issued and returned per customer, flag overdue boxes.",High,10,D-07;R-04
+R-07,6. Rider & Delivery,Rider issue reporting,"Report kitchen late, customer unavailable, no access.",Medium,5,R-04
+R-08,6. Rider & Delivery,Rider assignment by ops,"Ops assigns riders to routes (automation is later).",Medium,6,R-02
+P-01,7. Payments & Ledger,Payment gateway integration (sandbox),"Integrate gateway for advance payments and refunds. Verify provider details first.",High,12,D-10
+P-02,7. Payments & Ledger,Double-entry ledger,"Every rupee recorded as balanced entries. No edits, only reversing entries.",High,16,F-04
+P-03,7. Payments & Ledger,Advance payment and wallet,"Credit wallet on payment, track balance per subscription.",High,8,P-01;P-02
+P-04,7. Payments & Ledger,Pay per delivered meal and skip refunds,"Charge only for delivered meals, refund skips and failed deliveries.",High,10,P-02;O-05
+P-05,7. Payments & Ledger,Compensation entries and fault share,"Compensate customers and charge the at-fault party per D-05.",High,8,D-05;P-04
+P-06,7. Payments & Ledger,Commission calculation,"Calculate commission per meal from configured rate.",High,5,F-06;P-02
+P-07,7. Payments & Ledger,Weekly cook payout batch,"Weekly payout run with statement per cook.",High,10,P-06
+P-08,7. Payments & Ledger,Daily reconciliation and month-end report,"Daily check that ledger equals gateway and payouts. Month-end export for finance.",High,12,P-07
+N-01,8. Notifications,Notification provider integration,"Integrate push, SMS and WhatsApp providers.",High,8,D-10
+N-02,8. Notifications,Customer notification triggers,"Cutoff reminders, reassignment, on the way, delivered, refunds.",High,8,N-01;O-04
+N-03,8. Notifications,Cook and rider notifications,"New or cancelled orders, skips, pickup times, payouts.",High,5,N-01
+M-01,9. Ops Console,Ops console shell with admin roles,"Web dashboard with ops and finance roles.",High,6,I-02
+M-02,9. Ops Console,Live today dashboard,"Meals, cooks, riders, exceptions, delivery progress.",High,12,O-05;R-04
+M-03,9. Ops Console,Proactive alerts engine,"Alert on cook cancellation, late pickup or delivery, capacity risk, failed payments.",High,12,M-02
+M-04,9. Ops Console,Manual reassign and override,"Ops can reassign meals and override orders with audit trail.",High,8,O-04;F-07
+M-05,9. Ops Console,Complaint handling and compensation approval,"Review issues, decide fault, approve compensation.",High,8,S-11;P-05
+M-06,9. Ops Console,Cook and rider approvals,"Approve, pause or deactivate cooks and riders.",Medium,5,I-04;I-05
+M-07,9. Ops Console,Business rules configuration screen,"Edit cutoffs, commission, trial and referral without a release.",Medium,6,F-06
+M-08,9. Ops Console,Finance screens,"Payout runs, reconciliation status, exports.",High,8,P-08
+M-09,9. Ops Console,Box inventory view,"Boxes with cooks, riders, customers, overdue and lost.",Medium,4,R-06
+Q-01,10. QA Pilot & Deployment,Test baseline,"Unit and integration tests in CI with coverage on the order engine and ledger.",High,10,F-03
+Q-02,10. QA Pilot & Deployment,End-to-end tests of core loop,"Automated test from subscribe to delivered to payout.",High,12,O-07;R-04;P-07
+Q-03,10. QA Pilot & Deployment,Field test offline rider app,"Test in the IT park basement and other low-network spots.",High,4,R-03
+Q-04,10. QA Pilot & Deployment,Security review,"Review auth, payments, personal data and access control.",High,6,Q-02
+Q-05,10. QA Pilot & Deployment,Load test,"Test at 2000 subscribers and morning order generation peak.",Medium,6,Q-02
+Q-06,10. QA Pilot & Deployment,UAT with pilot cooks and riders,"Real users run the flow. Fix blocking issues.",High,12,Q-02
+Q-07,10. QA Pilot & Deployment,Staging validation and production release,"Final check on staging, production deploy, rollback plan.",High,8,Q-04;Q-06
+Q-08,10. QA Pilot & Deployment,Training and runbooks,"Short guides and training for cooks, riders, ops and finance.",High,8,Q-06
+Q-09,10. QA Pilot & Deployment,Pilot go-live and daily monitoring,"Start with a small group, review daily, fix fast, then scale.",High,16,Q-07;Q-08
