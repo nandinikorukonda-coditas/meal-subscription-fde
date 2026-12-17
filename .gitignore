@@ -1,0 +1,11 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Local Claude Code settings (may hold local permissions)
+.claude/settings.local.json
+
+# Scratch
+*.tmp
